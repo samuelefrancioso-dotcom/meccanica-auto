@@ -1,0 +1,4 @@
+/* prima la rete, poi la copia salvata: il quiz si apre anche senza connessione */
+var P='quiz-cm27-',N=P+'eba8086d';self.addEventListener('install',function(e){e.waitUntil(caches.open(N).then(function(c){return c.addAll(['./','quiz.css?v=eba8086d','config.js?v=eba8086d','data.js?v=eba8086d','quiz.js?v=eba8086d','icon.svg'])}).then(function(){return self.skipWaiting()}))});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf(P)===0&&x!==N}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener('fetch',function(e){if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(function(r){if(r.ok){var c=r.clone();caches.open(N).then(function(k){k.put(e.request,c)})}return r}).catch(function(){return caches.match(e.request)}))});
